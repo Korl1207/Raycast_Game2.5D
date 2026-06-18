@@ -1,0 +1,212 @@
+{
+  "wall_concrete.png": {
+    "path": "assets/textures/wall_concrete.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "wall_metal_panel.png": {
+    "path": "assets/textures/wall_metal_panel.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "wall_warning_stripes.png": {
+    "path": "assets/textures/wall_warning_stripes.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "floor_cyber_concrete.png": {
+    "path": "assets/textures/floor_cyber_concrete.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "ceiling_dark_panel.png": {
+    "path": "assets/textures/ceiling_dark_panel.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "enemy_grunt.png": {
+    "path": "assets/textures/enemy_grunt.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "enemy_sniper.png": {
+    "path": "assets/textures/enemy_sniper.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "enemy_brute.png": {
+    "path": "assets/textures/enemy_brute.png",
+    "size": [
+      192,
+      192
+    ]
+  },
+  "pickup_health.png": {
+    "path": "assets/textures/pickup_health.png",
+    "size": [
+      96,
+      96
+    ]
+  },
+  "pickup_rifle_ammo.png": {
+    "path": "assets/textures/pickup_rifle_ammo.png",
+    "size": [
+      96,
+      96
+    ]
+  },
+  "pickup_laser_gun.png": {
+    "path": "assets/textures/pickup_laser_gun.png",
+    "size": [
+      96,
+      96
+    ]
+  },
+  "pickup_railgun.png": {
+    "path": "assets/textures/pickup_railgun.png",
+    "size": [
+      96,
+      96
+    ]
+  },
+  "pickup_plasma_gun.png": {
+    "path": "assets/textures/pickup_plasma_gun.png",
+    "size": [
+      96,
+      96
+    ]
+  },
+  "projectile_plasma.png": {
+    "path": "assets/textures/projectile_plasma.png",
+    "size": [
+      64,
+      64
+    ]
+  },
+  "projectile_sniper.png": {
+    "path": "assets/textures/projectile_sniper.png",
+    "size": [
+      64,
+      64
+    ]
+  },
+  "fx_explosion_plasma.png": {
+    "path": "assets/textures/fx_explosion_plasma.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "fx_explosion_railgun.png": {
+    "path": "assets/textures/fx_explosion_railgun.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "fx_hit_spark.png": {
+    "path": "assets/textures/fx_hit_spark.png",
+    "size": [
+      96,
+      96
+    ]
+  },
+  "fx_laser_beam.png": {
+    "path": "assets/textures/fx_laser_beam.png",
+    "size": [
+      256,
+      32
+    ]
+  },
+  "fx_rail_trail.png": {
+    "path": "assets/textures/fx_rail_trail.png",
+    "size": [
+      256,
+      32
+    ]
+  },
+  "ui_crosshair.png": {
+    "path": "assets/textures/ui_crosshair.png",
+    "size": [
+      64,
+      64
+    ]
+  },
+  "ui_hp_icon.png": {
+    "path": "assets/textures/ui_hp_icon.png",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "ui_shield_icon.png": {
+    "path": "assets/textures/ui_shield_icon.png",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "ui_ammo_icon.png": {
+    "path": "assets/textures/ui_ammo_icon.png",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "ui_score_icon.png": {
+    "path": "assets/textures/ui_score_icon.png",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "ui_wave_icon.png": {
+    "path": "assets/textures/ui_wave_icon.png",
+    "size": [
+      48,
+      48
+    ]
+  },
+  "weapon_rifle_hud.png": {
+    "path": "assets/textures/weapon_rifle_hud.png",
+    "size": [
+      768,
+      768
+    ]
+  },
+  "weapon_laser_hud.png": {
+    "path": "assets/textures/weapon_laser_hud.png",
+    "size": [
+      768,
+      768
+    ]
+  },
+  "weapon_railgun_hud.png": {
+    "path": "assets/textures/weapon_railgun_hud.png",
+    "size": [
+      768,
+      768
+    ]
+  },
+  "weapon_plasma_hud.png": {
+    "path": "assets/textures/weapon_plasma_hud.png",
+    "size": [
+      768,
+      768
+    ]
+  }
+}

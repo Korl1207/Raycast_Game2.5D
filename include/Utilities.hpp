@@ -23,4 +23,4 @@ float randomFloat(float lo, float hi);
 bool loadDefaultFont(sf::Font& font);
 sf::String utf8(const std::string& text);
 
-}  // namespace util
+} // namespace util

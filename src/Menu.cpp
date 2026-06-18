@@ -6,16 +6,21 @@
 
 void Menu::setFont(const sf::Font* font) { m_font = font; }
 
+// Построение кнопок с относительными размерами
 std::vector<Menu::Button> Menu::buildButtons(sf::Vector2u size, Screen screen,
                                              Difficulty difficulty) const {
   std::vector<Button> buttons;
-  const float bw = 300.f;
-  const float bh = 54.f;
+  // Размеры кнопок — в процентах от окна
+  const float bw = static_cast<float>(size.x) * 0.30f;   // 30% ширины
+  const float bh = static_cast<float>(size.y) * 0.065f;  // 6.5% высоты
   const float x = static_cast<float>(size.x) / 2.f - bw / 2.f;
-  float y = 230.f;
+  float y = static_cast<float>(size.y) * 0.38f;  // стартовая позиция по Y
+  const float step =
+      bh + static_cast<float>(size.y) * 0.025f;  // отступ между кнопками
+
   auto add = [&](const std::string& text, Action action) {
     buttons.push_back({sf::FloatRect(x, y, bw, bh), text, action});
-    y += 72.f;
+    y += step;
   };
 
   if (screen == Screen::Main) {
@@ -50,6 +55,7 @@ Menu::Action Menu::handleEvent(const sf::Event& event,
     return Action::None;
   sf::Vector2f p =
       window.mapPixelToCoords({event.mouseButton.x, event.mouseButton.y});
+  // Используем текущий размер окна для построения кнопок
   for (const auto& b :
        buildButtons(window.getSize(), screen, Difficulty::Medium)) {
     if (contains(b, p)) return b.action;
@@ -70,7 +76,9 @@ void Menu::drawButton(sf::RenderWindow& window, const Button& button,
     sf::Text t;
     t.setFont(*m_font);
     t.setString(util::utf8(button.text));
-    t.setCharacterSize(24);
+    t.setCharacterSize(static_cast<unsigned int>(
+        button.rect.height *
+        0.45f));  // размер шрифта относительно высоты кнопки
     t.setFillColor(sf::Color::White);
     sf::FloatRect bounds = t.getLocalBounds();
     t.setOrigin(bounds.left + bounds.width / 2.f,
@@ -81,8 +89,8 @@ void Menu::drawButton(sf::RenderWindow& window, const Button& button,
   }
 }
 
-void Menu::drawTitle(sf::RenderWindow& window, const std::string& text, float y,
-                     unsigned size) {
+void Menu::drawTitle(sf::RenderWindow& window, const std::string& text,
+                     float relativeY, unsigned size) {
   if (!m_font) return;
   sf::Text t;
   t.setFont(*m_font);
@@ -91,34 +99,48 @@ void Menu::drawTitle(sf::RenderWindow& window, const std::string& text, float y,
   t.setFillColor(sf::Color(245, 245, 255));
   sf::FloatRect b = t.getLocalBounds();
   t.setOrigin(b.left + b.width / 2.f, b.top + b.height / 2.f);
-  t.setPosition(static_cast<float>(window.getSize().x) / 2.f, y);
+  // Вычисляем абсолютную Y-позицию как процент от высоты окна
+  float yPos = static_cast<float>(window.getSize().y) * relativeY;
+  t.setPosition(static_cast<float>(window.getSize().x) / 2.f, yPos);
   window.draw(t);
 }
 
 void Menu::draw(sf::RenderWindow& window, Screen screen, Difficulty difficulty,
                 int score, float deathTimer) {
   window.clear(sf::Color(18, 22, 34));
-  if (screen == Screen::Main)
-    drawTitle(window, "2.5D SFML SHOOTER", 120.f, 44);
-  else if (screen == Screen::Difficulty)
-    drawTitle(window, "Сложность", 120.f, 44);
-  else if (screen == Screen::MapSelect)
-    drawTitle(window, "Выбор карты", 120.f, 44);
-  else if (screen == Screen::Death) {
-    drawTitle(window, "ВЫ УМЕРЛИ", 180.f, 54);
+
+  // Получаем размер окна для адаптивных расчётов
+  sf::Vector2u size = window.getSize();
+
+  // Заголовки с относительными координатами Y (от 0 до 1)
+  if (screen == Screen::Main) {
+    drawTitle(window, "2.5D SFML SHOOTER", 0.13f,
+              static_cast<unsigned>(size.y * 0.06f));
+  } else if (screen == Screen::Difficulty) {
+    drawTitle(window, "Сложность", 0.13f,
+              static_cast<unsigned>(size.y * 0.06f));
+  } else if (screen == Screen::MapSelect) {
+    drawTitle(window, "Выбор карты", 0.13f,
+              static_cast<unsigned>(size.y * 0.06f));
+  } else if (screen == Screen::Death) {
+    drawTitle(window, "ВЫ УМЕРЛИ", 0.25f,
+              static_cast<unsigned>(size.y * 0.075f));
     std::ostringstream ss;
     ss << "Респавн через " << static_cast<int>(deathTimer + 1.f);
-    drawTitle(window, ss.str(), 270.f, 30);
-    return;
+    drawTitle(window, ss.str(), 0.38f, static_cast<unsigned>(size.y * 0.045f));
+    return;  // на экране смерти кнопок нет
   } else if (screen == Screen::Victory) {
-    drawTitle(window, "УРОВЕНЬ ПРОЙДЕН!", 150.f, 48);
+    drawTitle(window, "УРОВЕНЬ ПРОЙДЕН!", 0.20f,
+              static_cast<unsigned>(size.y * 0.07f));
     std::ostringstream ss;
     ss << "Score: " << score;
-    drawTitle(window, ss.str(), 210.f, 30);
+    drawTitle(window, ss.str(), 0.30f, static_cast<unsigned>(size.y * 0.04f));
+    // Кнопки рисуются ниже
   }
 
+  // Рисуем кнопки (для экранов, где они есть)
   sf::Vector2f mouse = window.mapPixelToCoords(sf::Mouse::getPosition(window));
-  for (const auto& b : buildButtons(window.getSize(), screen, difficulty)) {
+  for (const auto& b : buildButtons(size, screen, difficulty)) {
     drawButton(window, b, contains(b, mouse));
   }
 }
