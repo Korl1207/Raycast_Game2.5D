@@ -13,10 +13,15 @@ public:
     int primaryAmmo() const override { return m_magazine; }
     int secondaryAmmo() const override { return m_reserve; }
     bool isReloading() const override { return m_reloadTimer > 0.f; }
+    float muzzleFlash01() const override;
 
 private:
-    int m_magazine = 60;
-    int m_reserve = 300;
+    static constexpr int MagazineSize = 36;
+    static constexpr int StartReserve = 72;
+
+    int m_magazine = MagazineSize;
+    int m_reserve = StartReserve;
     float m_cooldown = 0.f;
     float m_reloadTimer = 0.f;
+    float m_muzzleTimer = 0.f;
 };

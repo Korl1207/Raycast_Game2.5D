@@ -28,6 +28,7 @@ void Renderer::loadTextures() {
     tryLoadTexture(m_wallTextures[2], "assets/textures/wall_warning_stripes.png");
     tryLoadTexture(m_floorTexture, "assets/textures/floor_cyber_concrete.png", true);
     tryLoadTexture(m_ceilingTexture, "assets/textures/ceiling_dark_panel.png", true);
+    tryLoadTexture(m_skyTexture, "assets/textures/Sky.jpg");
 
     tryLoadTexture(m_enemyGrunt, "assets/textures/enemy_grunt.png");
     tryLoadTexture(m_enemySniper, "assets/textures/enemy_sniper.png");
@@ -147,24 +148,42 @@ void Renderer::drawRaycastWalls(sf::RenderWindow& window, const Map& map, const 
     const int h = static_cast<int>(size.y);
     m_zBuffer.assign(w, 1000.f);
 
-    // The old textured floor/ceiling were drawn as flat stretched rectangles,
-    // so they looked incorrect in a raycasting scene. For this version they are
-    // intentionally simple: light gray ceiling and dark gray floor.
-    sf::RectangleShape ceiling({static_cast<float>(w), static_cast<float>(h) / 2.f});
-    ceiling.setPosition(0.f, 0.f);
-    ceiling.setFillColor(sf::Color(172, 172, 172));
-    window.draw(ceiling);
+    // By default floor and ceiling are simple colors: light gray above and dark gray below.
+    // If assets/textures/Sky.jpg exists, it is rendered as a full-window background instead.
+    if (m_skyTexture.getSize().x > 0) {
+        sf::Sprite sky(m_skyTexture);
+        const float scaleX = static_cast<float>(w) / static_cast<float>(m_skyTexture.getSize().x);
+        const float scaleY = static_cast<float>(h) / static_cast<float>(m_skyTexture.getSize().y);
+        const float coverScale = std::max(scaleX, scaleY);
+        sky.setScale(coverScale, coverScale);
+        const sf::FloatRect bounds = sky.getGlobalBounds();
+        sky.setPosition((static_cast<float>(w) - bounds.width) * 0.5f,
+                        (static_cast<float>(h) - bounds.height) * 0.5f);
+        window.draw(sky);
+    } else {
+        sf::RectangleShape ceiling({static_cast<float>(w), static_cast<float>(h) / 2.f});
+        ceiling.setPosition(0.f, 0.f);
+        ceiling.setFillColor(sf::Color(172, 172, 172));
+        window.draw(ceiling);
 
-    sf::RectangleShape floor({static_cast<float>(w), static_cast<float>(h) / 2.f});
-    floor.setPosition(0.f, static_cast<float>(h) / 2.f);
-    floor.setFillColor(sf::Color(58, 58, 58));
-    window.draw(floor);
+        sf::RectangleShape floor({static_cast<float>(w), static_cast<float>(h) / 2.f});
+        floor.setPosition(0.f, static_cast<float>(h) / 2.f);
+        floor.setFillColor(sf::Color(58, 58, 58));
+        window.draw(floor);
+    }
 
     for (int x = 0; x < w; ++x) {
         const float cameraX = 2.f * static_cast<float>(x) / static_cast<float>(w) - 1.f;
         sf::Vector2f rayDir = player.direction() + player.cameraPlane() * cameraX;
+        sf::Vector2f rayDirNorm = util::normalize(rayDir);
         Map::RayHit hit = map.castRay(player.position(), rayDir, 80.f);
-        float perpWallDist = std::max(0.0001f, hit.distance);
+
+        // Fish-eye fix: Map::castRay returns distance along the current ray.
+        // For wall height we need the perpendicular distance to the camera plane.
+        // Multiplying by cos(angle) = dot(normalizedRay, viewDirection) removes
+        // the curved/fish-eye stretching at the edges of the screen.
+        const float fishEyeCorrection = std::max(0.0001f, util::dot(rayDirNorm, player.direction()));
+        float perpWallDist = std::max(0.0001f, hit.distance * fishEyeCorrection);
         m_zBuffer[x] = perpWallDist;
 
         int lineHeight = static_cast<int>(static_cast<float>(h) / perpWallDist);

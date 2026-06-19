@@ -11,8 +11,10 @@ public:
     void addAmmo(float amount) override;
     void resetForRespawn() override;
     int primaryAmmo() const override { return m_charges; }
+    float muzzleFlash01() const override;
 
 private:
     int m_charges = 0;
     float m_cooldown = 0.f;
+    float m_muzzleTimer = 0.f;
 };

@@ -74,6 +74,7 @@ private:
     std::array<sf::Texture, 3> m_wallTextures;
     sf::Texture m_floorTexture;
     sf::Texture m_ceilingTexture;
+    sf::Texture m_skyTexture;
 
     sf::Texture m_enemyGrunt;
     sf::Texture m_enemySniper;

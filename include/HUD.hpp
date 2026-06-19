@@ -27,6 +27,7 @@ private:
 
     void loadTextures();
     const sf::Texture* currentWeaponTexture(WeaponType type) const;
+    const sf::Texture* currentMuzzleTexture(WeaponType type) const;
 
     void drawBar(sf::RenderWindow& window,
                  sf::Vector2f pos,
@@ -39,12 +40,31 @@ private:
     void drawText(sf::RenderWindow& window,
                   const std::string& str,
                   sf::Vector2f pos,
-                  unsigned size = 20);
+                  unsigned size = 20,
+                  sf::Color fill = sf::Color::White,
+                  float outlineScale = 0.08f);
+
+    void drawCenteredText(sf::RenderWindow& window,
+                          const std::string& str,
+                          sf::Vector2f center,
+                          unsigned size,
+                          sf::Color fill,
+                          float outlineScale = 0.09f);
 
     void drawIcon(sf::RenderWindow& window,
                   const sf::Texture& tex,
                   sf::Vector2f center,
                   float size);
+
+    void drawMuzzleFlash(sf::RenderWindow& window,
+                         WeaponType type,
+                         const sf::Texture& texture,
+                         sf::Vector2f weaponBase,
+                         float targetWeaponHeight,
+                         float alpha01,
+                         float scale);
+
+    std::string weaponDisplayName(WeaponType type) const;
 
     const sf::Font* m_font = nullptr;
     bool m_loaded = false;
@@ -60,4 +80,9 @@ private:
     sf::Texture m_weaponLaser;
     sf::Texture m_weaponRail;
     sf::Texture m_weaponPlasma;
+
+    sf::Texture m_muzzleRifle;
+    sf::Texture m_muzzleLaser;
+    sf::Texture m_muzzleRail;
+    sf::Texture m_muzzlePlasma;
 };

@@ -39,8 +39,14 @@ float randomFloat(float lo, float hi) {
 
 bool loadDefaultFont(sf::Font& font) {
     const std::vector<std::string> candidates = {
-        "assets/fonts/Arial.ttf",
+        // Put one of these pixel fonts into assets/fonts/ and the game will use it.
+        // Pixelify Sans is recommended because it is strict, readable and supports Cyrillic.
+        "assets/fonts/PixelifySans-Regular.ttf",
+        "assets/fonts/PixelifySans-Bold.ttf",
+        "assets/fonts/PressStart2P-Regular.ttf",
+        "assets/fonts/PressStart2P.ttf",
         "assets/fonts/DejaVuSans.ttf",
+        "assets/fonts/Arial.ttf",
         "C:/Windows/Fonts/arial.ttf",
         "C:/Windows/Fonts/segoeui.ttf",
         "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",

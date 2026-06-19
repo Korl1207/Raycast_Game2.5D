@@ -53,6 +53,7 @@ public:
     virtual float charge01() const { return 0.f; }
     virtual bool isReloading() const { return false; }
     virtual bool isLocked() const { return false; }
+    virtual float muzzleFlash01() const { return 0.f; }
 
 protected:
     bool m_owned = false;

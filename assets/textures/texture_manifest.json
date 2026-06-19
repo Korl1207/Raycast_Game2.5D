@@ -139,6 +139,34 @@
       32
     ]
   },
+  "weapon_rifle_hud.png": {
+    "path": "assets/textures/weapon_rifle_hud.png",
+    "size": [
+      768,
+      768
+    ]
+  },
+  "weapon_laser_hud.png": {
+    "path": "assets/textures/weapon_laser_hud.png",
+    "size": [
+      768,
+      768
+    ]
+  },
+  "weapon_railgun_hud.png": {
+    "path": "assets/textures/weapon_railgun_hud.png",
+    "size": [
+      768,
+      768
+    ]
+  },
+  "weapon_plasma_hud.png": {
+    "path": "assets/textures/weapon_plasma_hud.png",
+    "size": [
+      768,
+      768
+    ]
+  },
   "ui_crosshair.png": {
     "path": "assets/textures/ui_crosshair.png",
     "size": [
@@ -181,32 +209,67 @@
       48
     ]
   },
-  "weapon_rifle_hud.png": {
-    "path": "assets/textures/weapon_rifle_hud.png",
+  "texture_preview.png": {
+    "path": "assets/textures/texture_preview.png",
     "size": [
-      768,
-      768
+      720,
+      1120
     ]
   },
-  "weapon_laser_hud.png": {
-    "path": "assets/textures/weapon_laser_hud.png",
+  "texture_preview_pixel.png": {
+    "path": "assets/textures/texture_preview_pixel.png",
     "size": [
-      768,
-      768
+      720,
+      1120
     ]
   },
-  "weapon_railgun_hud.png": {
-    "path": "assets/textures/weapon_railgun_hud.png",
+  "menu_background.png": {
+    "path": "assets/textures/menu_background.png",
     "size": [
-      768,
-      768
+      1280,
+      720
     ]
   },
-  "weapon_plasma_hud.png": {
-    "path": "assets/textures/weapon_plasma_hud.png",
+  "menu_button_normal.png": {
+    "path": "assets/textures/menu_button_normal.png",
     "size": [
-      768,
-      768
+      480,
+      96
+    ]
+  },
+  "menu_button_hover.png": {
+    "path": "assets/textures/menu_button_hover.png",
+    "size": [
+      480,
+      96
+    ]
+  },
+  "muzzle_rifle.png": {
+    "path": "assets/textures/muzzle_rifle.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "muzzle_laser.png": {
+    "path": "assets/textures/muzzle_laser.png",
+    "size": [
+      128,
+      128
+    ]
+  },
+  "muzzle_railgun.png": {
+    "path": "assets/textures/muzzle_railgun.png",
+    "size": [
+      144,
+      144
+    ]
+  },
+  "muzzle_plasma.png": {
+    "path": "assets/textures/muzzle_plasma.png",
+    "size": [
+      128,
+      128
     ]
   }
 }
